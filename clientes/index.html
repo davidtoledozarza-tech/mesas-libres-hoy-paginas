@@ -331,6 +331,51 @@
   .momento-btn{flex:none;min-height:42px;padding:7px 13px;border-radius:999px;border-width:2px;font-size:.95rem}
   .city-title{font-size:1.2rem;margin:0 0 8px}
   @media(min-width:640px){.tira-fotos img{height:90px}}
+
+  /* escala-tarjetas-2026-12-17: la tarjeta se hace algo más pequeña
+     automáticamente según cuántos negocios haya (clase puesta por JS
+     contando las fichas): <=3 grandes, 4-6 medianas en 2 columnas,
+     7-12 compactas en 2/3 columnas, >12 filas pequeñas de lista.
+     Nombre siempre >=.98rem y zona/oferta/estado >=.76rem; toda la
+     tarjeta es el botón (alto mínimo 64px, más que los 44px táctiles).
+     Al tocar se abre la ficha completa de siempre, a todo el ancho. */
+  body.tier-1 .cards{gap:14px}
+  body.tier-1 .compact-row{grid-template-columns:84px minmax(0,1fr) auto;min-height:108px}
+  body.tier-1 .compact-thumb{width:84px;height:84px}
+  body.tier-1 .compact-name{font-size:1.32rem}
+  body.tier-2 .cards{grid-template-columns:1fr 1fr;gap:10px}
+  body.tier-3 .cards{grid-template-columns:1fr 1fr;gap:8px}
+  @media(min-width:640px){body.tier-3 .cards{grid-template-columns:repeat(3,1fr)}}
+  body.tier-2 .compact-row,body.tier-3 .compact-row{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;
+    align-items:start;gap:7px;height:100%;padding:9px;min-height:44px}
+  body.tier-2 .compact-thumb{width:100%;height:72px;border-radius:11px}
+  body.tier-3 .compact-thumb{width:100%;height:56px;border-radius:10px}
+  body.tier-2 .compact-name{font-size:1.06rem}
+  body.tier-3 .compact-name{font-size:.98rem}
+  body.tier-2 .compact-zone{font-size:.88rem}
+  body.tier-3 .compact-zone{font-size:.82rem}
+  body.tier-2 .compact-meta{font-size:.85rem}
+  body.tier-3 .compact-meta{font-size:.8rem}
+  body.tier-2 .estado-badge{font-size:.8rem;padding:3px 9px;margin-top:5px}
+  body.tier-3 .estado-badge{font-size:.76rem;padding:2px 8px;margin-top:4px}
+  body.tier-2 .compact-row>span:last-child,body.tier-3 .compact-row>span:last-child{
+    display:flex;align-items:center;gap:5px}
+  body.tier-2 .compact-chevron,body.tier-3 .compact-chevron{font-size:1.35rem}
+  body.tier-2 .compact-ver,body.tier-3 .compact-ver{font-size:.8rem;margin-top:0}
+  body.tier-2 .card:has(.card-detail:not([hidden])),
+  body.tier-3 .card:has(.card-detail:not([hidden])){grid-column:1/-1}
+  body.tier-4 .cards{gap:8px}
+  @media(min-width:640px){body.tier-4 .cards{grid-template-columns:1fr 1fr}}
+  body.tier-4 .compact-row{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;
+    min-height:64px;padding:8px 10px}
+  body.tier-4 .compact-thumb{width:48px;height:48px;border-radius:10px}
+  body.tier-4 .compact-name{font-size:1rem}
+  body.tier-4 .compact-zone{font-size:.82rem}
+  body.tier-4 .compact-meta{font-size:.8rem}
+  body.tier-4 .estado-badge{font-size:.76rem;padding:2px 8px;margin-top:4px}
+  body.tier-4 .compact-chevron{font-size:1.4rem}
+  body.tier-4 .compact-ver{font-size:.76rem}
 </style>
 </head>
 <body>
@@ -2085,6 +2130,16 @@
     .call(document.querySelectorAll('.card[data-real="1"]'));
   if (!tarjetas.length) return;
   document.body.classList.add("compacta");
+  /* escala-tarjetas-2026-12-17: tamaño según el número de negocios.
+     <=3 grandes, 4-6 medianas 2 columnas, 7-12 compactas 2/3
+     columnas, >12 filas pequeñas. Solo cambia el tamaño de la
+     tarjeta cerrada; la ficha al tocar es la de siempre. */
+  var nivel = tarjetas.length <= 3 ? 1
+    : tarjetas.length <= 6 ? 2
+    : tarjetas.length <= 12 ? 3 : 4;
+  document.body.classList.add("tier-" + nivel);
+  var lista = document.getElementById("cardsReal");
+  if (lista) lista.setAttribute("data-tier", String(nivel));
 
   tarjetas.forEach(function(card, i){
     var nombre = card.getAttribute("data-negocio") || "";
