@@ -584,6 +584,30 @@ document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener(
     </div>
   </section>
 
+  <section class="wrap" id="actualizar">
+    <div class="alta-box">
+      <h2>Actualizar mi ficha</h2>
+      <p class="alta-intro">¿Ya estás en Mesas Libres Hoy y hoy cambia algo? Pon tu <strong>código</strong>, marca qué cambia y escribe los datos nuevos. Al pulsar el botón verde se abre WhatsApp con el aviso escrito para <strong>David</strong>: él lo recibe, comprueba tu código y <strong>actualiza tu tarjeta el mismo día</strong>. Así funciona hasta que conectemos la base de datos para que se actualice solo.</p>
+      <form id="actualizar-form" novalidate>
+        <div class="alta-grid">
+          <div class="alta-field full alta-code"><label for="act-codigo">🔑 Tu código de activación *</label><input id="act-codigo" required placeholder="Pega aquí el código que te dio David"><small>Sin código válido no se cambia ninguna ficha.</small></div>
+          <div class="alta-field"><label for="act-nombre">Nombre del negocio *</label><input id="act-nombre" required placeholder="Ej.: Bar La Plaza"></div>
+          <div class="alta-field"><label for="act-dia">Día del cambio</label><input id="act-dia" placeholder="Ej.: hoy, mañana sábado…"></div>
+          <div class="alta-field full"><label>¿Qué cambia? *</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Menú de hoy"> 🍽️ Menú de hoy</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Horas de mesas libres"> 🪑 Horas de mesas libres</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Oferta"> 🎁 Oferta</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Comida para llevar"> 🥡 Comida para llevar</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Cerrado / completo"> 🚫 Cerrado / completo</label>
+          </div>
+          <div class="alta-field full"><label for="act-detalles">Datos nuevos *</label><textarea id="act-detalles" required placeholder="Ej.: Menú de hoy: lentejas + pollo asado + postre, 12 €. Mesas libres hoy noche 20:30–22:00, 2 mesas. Para llevar hasta las 15:00."></textarea><small>Escribe solo lo que cambia; lo demás queda como estaba.</small></div>
+        </div>
+        <p class="alta-error" id="act-error" role="alert"></p>
+        <button class="btn btn-wa alta-submit" type="submit">Enviar el cambio por WhatsApp a David</button>
+      </form>
+    </div>
+  </section>
+
   <section class="wrap faq">
     <h2>Preguntas rápidas</h2>
     <p class="sub">Lo que suelen preguntar los hosteleros antes de apuntarse.</p>
@@ -1049,6 +1073,28 @@ document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener(
       foto ? "Foto: te la adjunto ahora en este chat (" + foto + ")." : "Foto: no adjunto foto de momento."
     ];
     window.open("https://wa.me/34677415102?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
+  });
+  /* ----- actualizar ficha: aviso a WhatsApp de David ----- */
+  var actForm = document.getElementById("actualizar-form");
+  if (actForm) actForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v=function(id){var el=document.getElementById(id);return el?el.value.trim():"";};
+    var tipos=[].map.call(document.querySelectorAll(".act-tipo:checked"),function(c){return c.value;});
+    var faltan=[];
+    if(!v("act-codigo")) faltan.push("código de activación");
+    if(!v("act-nombre")) faltan.push("nombre del negocio");
+    if(!tipos.length) faltan.push("qué cambia");
+    if(!v("act-detalles")) faltan.push("datos nuevos");
+    var err=document.getElementById("act-error");
+    if(faltan.length){err.textContent="Te falta: "+faltan.join(", ")+".";err.classList.add("show");err.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    err.classList.remove("show");
+    var lineas=["Hola David, quiero actualizar mi ficha en Mesas Libres Hoy.",
+      "Código de activación: "+v("act-codigo"),"",
+      "Negocio: "+v("act-nombre"),
+      "Día del cambio: "+(v("act-dia")||"hoy"),
+      "Qué cambia: "+tipos.join(", "),
+      "Datos nuevos: "+v("act-detalles")];
+    window.open("https://wa.me/34677415102?text="+encodeURIComponent(lineas.join("\n")),"_blank","noopener");
   });
 })();
 </script>
