@@ -45,6 +45,33 @@ main{padding:22px 0 40px}
 .num{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#ffedd5;color:#c2410c;font-weight:800;display:flex;align-items:center;justify-content:center}
 footer{text-align:center;padding:0 20px 34px;color:#78716c;font-size:.95rem}
 @media(min-width:640px){.botones{grid-template-columns:1fr 1fr}.hero-foto img{aspect-ratio:16/8}}
+
+/* compacta-2026-12-17: portada móvil compacta, logo pequeño y tira de fotos */
+.logo-band{padding:10px 16px 8px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.logo-card{padding:6px 10px;border-radius:14px}
+.logo-card img{width:min(120px,38vw)}
+.badge{margin-top:0;font-size:.78rem;padding:4px 10px}
+.wrap{padding:0 14px}
+.intro{padding:12px 0 0;text-align:center}
+h1{font-size:clamp(1.55rem,6.5vw,2.2rem)}
+.intro p{font-size:1rem;margin-top:6px}
+.tira-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tira-fotos figure{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.10)}
+.tira-fotos img{display:block;width:100%;height:80px;object-fit:cover}
+.tira-fotos figcaption{padding:4px 6px;font-size:.72rem;font-weight:600;line-height:1.25;color:#57534e}
+main{padding:12px 0 28px}
+.botones{gap:10px}
+.boton{padding:14px 16px;border-radius:16px;gap:12px}
+.boton .icono{font-size:1.5rem}
+.boton strong{font-size:1.18rem}
+.boton .sub{font-size:.92rem}
+.pasos{margin-top:16px;padding:16px;border-radius:16px}
+.pasos h2{font-size:1.1rem;margin-bottom:10px}
+.pasos ol{gap:8px}
+.pasos li{font-size:.98rem}
+.num{width:26px;height:26px;font-size:.9rem}
+footer{padding:0 16px 24px;font-size:.88rem}
+@media(min-width:640px){.tira-fotos img{height:90px}}
 </style>
 </head>
 <body>
@@ -55,14 +82,25 @@ footer{text-align:center;padding:0 20px 34px;color:#78716c;font-size:.95rem}
   <div><span class="badge">🍽️ Hostelería de Almería</span></div>
 </header>
 <div class="wrap">
-  <figure class="hero-foto">
-    <img src="assets/generica-terraza.webp" width="1200" height="680" alt="Terraza de un bar con mesas y sombrillas en un día soleado">
-    <figcaption>Terrazas, bares y restaurantes cerca de ti</figcaption>
-  </figure>
+
   <section class="intro">
     <h1>Mesas Libres Hoy</h1>
     <p>Qué hay libre hoy, cerca de ti, en bares y restaurantes de Almería. Reserva mesa o pide comida para llevar en un toque, sin registro.</p>
   </section>
+  <div class="tira-fotos" aria-label="Fotos de hostelería">
+    <figure class="hero-foto">
+    <img src="assets/generica-terraza.webp" width="1200" height="680" alt="Terraza de un bar con mesas y sombrillas en un día soleado">
+    <figcaption>Terrazas, bares y restaurantes cerca de ti</figcaption>
+  </figure>
+    <figure>
+        <img src="assets/generica-interior-bar.webp" width="900" height="692" loading="lazy" decoding="async" alt="Interior luminoso de un bar con mesas y barra">
+        <figcaption>Bares y restaurantes de la provincia</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/generica-mesas-mar.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mesas preparadas en una terraza junto al mar">
+        <figcaption>Mesas listas para reservar hoy</figcaption>
+      </figure>
+  </div>
   <main>
     <nav class="botones">
       <a class="boton clientes" href="clientes/">
@@ -74,16 +112,7 @@ footer{text-align:center;padding:0 20px 34px;color:#78716c;font-size:.95rem}
         <span><strong>Para negocios</strong><span class="sub">Publica tus mesas libres y tu comida para llevar</span></span>
       </a>
     </nav>
-    <section class="fotos" aria-label="Fotos de hostelería">
-      <figure>
-        <img src="assets/generica-interior-bar.webp" width="900" height="692" loading="lazy" decoding="async" alt="Interior luminoso de un bar con mesas y barra">
-        <figcaption>Bares y restaurantes de la provincia</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/generica-mesas-mar.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mesas preparadas en una terraza junto al mar">
-        <figcaption>Mesas listas para reservar hoy</figcaption>
-      </figure>
-    </section>
+
     <section class="pasos">
       <h2>Así de fácil</h2>
       <ol>
