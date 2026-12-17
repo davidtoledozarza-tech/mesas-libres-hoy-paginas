@@ -1,1 +1,84 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mesas Libres Hoy</title></head><body style="font-family:system-ui;text-align:center;padding:40px"><h1>Mesas Libres Hoy</h1><p><a href="clientes/" style="font-size:24px">Para clientes: reserva mesa o pide para llevar</a></p><p><a href="negocios/" style="font-size:24px">Para negocios</a></p></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesas Libres Hoy — Reserva mesa o pide para llevar en Almería</title>
+<meta name="description" content="Qué hay libre hoy cerca de ti en bares y restaurantes de Almería. Reserva mesa o pide comida para llevar en un toque, sin registro.">
+<meta name="theme-color" content="#7c2d12">
+<link rel="icon" href="clientes/assets/icon-192.png">
+<link rel="apple-touch-icon" href="clientes/assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff7ed;color:#292524;line-height:1.5}
+.hero{position:relative;min-height:62svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.05) 100%)}
+.hero-txt{position:relative;z-index:1;padding:28px 20px 30px;max-width:760px;margin:0 auto;width:100%}
+.badge{display:inline-block;background:#ea580c;color:#fff;font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+.hero p{font-size:clamp(1.05rem,4.5vw,1.35rem);margin-top:12px;max-width:34em}
+main{max-width:760px;margin:0 auto;padding:24px 20px 40px}
+.botones{display:grid;gap:16px;margin-top:-8px}
+.boton{display:flex;align-items:center;gap:16px;text-decoration:none;border-radius:20px;padding:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.boton:active{transform:scale(.99)}
+.boton .icono{font-size:2rem;line-height:1}
+.boton strong{display:block;font-size:1.45rem;line-height:1.15}
+.boton span{opacity:.92;font-size:1rem}
+.clientes{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.negocios{background:linear-gradient(135deg,#292524,#44403c)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.fotos figure{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.fotos img{width:100%;height:170px;object-fit:cover;display:block}
+.fotos figcaption{padding:10px 12px;font-size:.92rem;font-weight:600}
+.pasos{margin-top:28px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.pasos h2{font-size:1.3rem;margin-bottom:14px}
+.pasos ol{list-style:none;display:grid;gap:12px}
+.pasos li{display:flex;gap:12px;align-items:flex-start;font-size:1.05rem}
+.num{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#ffedd5;color:#c2410c;font-weight:800;display:flex;align-items:center;justify-content:center}
+footer{text-align:center;padding:0 20px 34px;color:#78716c;font-size:.95rem}
+@media(min-width:640px){.botones{grid-template-columns:1fr 1fr}.fotos img{height:210px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<img src="clientes/assets/cafeteria-tere.jpg" alt="Fachada de Cafetería Tere, en La Gangosa, Vícar">
+<div class="hero-txt">
+<span class="badge">🍽️ Hostelería de Almería</span>
+<h1>Mesas Libres Hoy</h1>
+<p>Qué hay libre hoy, cerca de ti, en bares y restaurantes de Almería. Reserva mesa o pide comida para llevar en un toque, sin registro.</p>
+</div>
+</header>
+<main>
+<nav class="botones">
+<a class="boton clientes" href="clientes/">
+<span class="icono">🍽️</span>
+<span><strong>Para clientes</strong><span>Reserva mesa o pide para llevar</span></span>
+</a>
+<a class="boton negocios" href="negocios/">
+<span class="icono">🏪</span>
+<span><strong>Para negocios</strong><span>Publica tus mesas libres y tu comida para llevar</span></span>
+</a>
+</nav>
+<section class="fotos">
+<figure>
+<img src="clientes/assets/pollos-dlola.jpg" alt="Pollo asado de Pollos D'Lola, La Gangosa">
+<figcaption>Comida preparada para llevar</figcaption>
+</figure>
+<figure>
+<img src="clientes/assets/manolo-desayuno.jpg" alt="Desayuno de bar con tostada, café y zumo">
+<figcaption>Desayunos y mesas libres hoy</figcaption>
+</figure>
+</section>
+<section class="pasos">
+<h2>Así de fácil</h2>
+<ol>
+<li><span class="num">1</span> Mira qué sitios tienen mesa libre o comida para llevar hoy.</li>
+<li><span class="num">2</span> Toca el negocio que te guste y elige la hora.</li>
+<li><span class="num">3</span> Confirma por WhatsApp o llamada, sin registro ni comisiones.</li>
+</ol>
+</section>
+</main>
+<footer>Mesas Libres Hoy · Negocios locales de Almería</footer>
+</body>
+</html>
