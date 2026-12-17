@@ -293,6 +293,44 @@
     .compact-thumb{width:64px;height:64px}
     .compact-name{font-size:1.15rem}
   }
+
+  /* compacta-2026-12-17: cabecera móvil compacta, logo pequeño,
+     tira de fotos genéricas y negocios visibles en la primera pantalla */
+  .wrap{padding:0 14px}
+  .hero{padding:10px 0 12px}
+  .cabecera-compacta{display:flex;align-items:center;gap:12px}
+  .cabecera-compacta .logo-wrap{flex:none;padding:6px 8px;margin:0;border-radius:14px;border-width:1px}
+  .cabecera-compacta .logo{width:min(104px,32vw)}
+  .cabecera-compacta .today{padding:3px 10px;font-size:.82rem;border-width:1px}
+  .cabecera-compacta h1{font-size:clamp(1.4rem,6vw,1.9rem);margin-top:6px}
+  .lede{font-size:1rem;margin:8px 0 0}
+  .tira-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .tira-fotos figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+  .tira-fotos img{display:block;width:100%;height:72px;object-fit:cover}
+  .tira-fotos figcaption{padding:4px 6px;font-size:.72rem;font-weight:700;line-height:1.25;color:var(--muted)}
+  .btn-sitios{min-height:54px;padding:10px 14px;border-radius:16px;font-size:1.12rem;margin-top:10px}
+  .guardar-inicio{margin-top:8px}
+  .btn-guardar{min-height:54px;padding:9px 14px;border-radius:16px;gap:10px}
+  .btn-guardar svg{width:28px;height:28px}
+  .btn-guardar .guardar-titulo{font-size:1.02rem}
+  .btn-guardar .guardar-sub{font-size:.85rem}
+  .guardar-pasos{margin-top:10px;padding:14px;font-size:1rem;border-radius:16px}
+  .sin-registro{margin:8px 0 0;font-size:.9rem}
+  .confianza{margin:4px 0 0;font-size:.9rem}
+  .pasos-wrap{padding:6px 14px 10px}
+  .pasos{margin:0 0 6px;gap:8px}
+  .pasos li{font-size:1rem;gap:10px}
+  .pasos .num{width:30px;height:30px;font-size:1rem}
+  section{padding:14px 0 28px}
+  .sec-titulo{font-size:clamp(1.45rem,6vw,1.9rem)}
+  .sec-ayuda{font-size:.95rem;margin:10px 0 0}
+  .hoy-util{padding:8px 12px;margin:8px 0 10px;font-size:.95rem;border-radius:12px}
+  .hoy-util:empty{display:none}
+  .momentos-titulo{font-size:1.05rem;margin:0 0 6px}
+  .momentos{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 0 12px;padding-bottom:2px}
+  .momento-btn{flex:none;min-height:42px;padding:7px 13px;border-radius:999px;border-width:2px;font-size:.95rem}
+  .city-title{font-size:1.2rem;margin:0 0 8px}
+  @media(min-width:640px){.tira-fotos img{height:90px}}
 </style>
 </head>
 <body>
@@ -302,20 +340,24 @@
   <!-- PRIMERA PANTALLA -->
   <div class="wrap hero">
     <div>
-      <div class="logo-wrap"><img class="logo" src="assets/logo-mesas-libres-hoy.webp" width="800" height="688" alt="Mesas Libres Hoy y comida para llevar" /></div>
-      <span class="today" id="todayLabel">Hoy</span>
-      <h1>Mesas libres <span class="hl">esta semana</span> cerca de ti</h1>
+      <div class="cabecera-compacta"><div class="logo-wrap"><img class="logo" src="assets/logo-mesas-libres-hoy.webp" width="800" height="688" alt="Mesas Libres Hoy y comida para llevar" /></div><div><span class="today" id="todayLabel">Hoy</span><h1>Mesas libres <span class="hl">esta semana</span> cerca de ti</h1></div></div>
       <p class="lede">Reserva tu mesa para hoy o para cualquier día de la semana, o pide comida para llevar en bares y restaurantes de Almería.</p>
-      <figure class="hero-foto">
+      <div class="tira-fotos" aria-label="Fotos de hostelería">
+        <figure class="hero-foto">
         <img src="assets/generica-terraza.webp" width="1200" height="680" alt="Terraza de un bar con mesas y sombrillas en un día soleado" />
         <figcaption>Terrazas, bares y restaurantes cerca de ti</figcaption>
       </figure>
-      <ol class="pasos">
-        <li><span class="num" aria-hidden="true">1</span>Toca el botón</li>
-        <li><span class="num" aria-hidden="true">2</span>Toca un sitio y elige: «Reserva hoy», «Reserva mañana» o «Reserva para otro día»</li>
-        <li><span class="num" aria-hidden="true">3</span>Reserva a la hora que acepta el negocio y espera su confirmación por WhatsApp</li>
-      </ol>
-      <button class="btn-sitios" type="button" id="verSitios" aria-expanded="false" aria-controls="mesas">Ver sitios libres y comidas para llevar</button>
+        <figure>
+          <img src="assets/generica-interior-bar.webp" width="900" height="692" loading="lazy" decoding="async" alt="Interior luminoso de un bar con mesas y barra" />
+          <figcaption>Bares y restaurantes de Almería</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/generica-mesas-mar.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mesas preparadas en una terraza junto al mar" />
+          <figcaption>Mesas listas para reservar hoy</figcaption>
+        </figure>
+      </div>
+
+      <button class="btn-sitios" type="button" id="verSitios" aria-expanded="true" aria-controls="mesas">Ver sitios libres y comidas para llevar</button>
 
       <div class="guardar-inicio" id="guardarInicio">
         <button class="btn-guardar" type="button" id="guardarPantalla" aria-expanded="false" aria-controls="guardarPasos">
@@ -335,26 +377,14 @@
         </div>
       </div>
 
-      <p class="sin-registro">Sin registrarte. Guardarlo es opcional.</p>
-      <p class="confianza">Solo negocios inscritos y confirmados · No pagas nada por adelantado</p>
-      <div class="fotos-genericas" aria-label="Fotos de hostelería">
-        <figure>
-          <img src="assets/generica-interior-bar.webp" width="900" height="692" loading="lazy" decoding="async" alt="Interior luminoso de un bar con mesas y barra" />
-          <figcaption>Bares y restaurantes de Almería</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/generica-mesas-mar.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mesas preparadas en una terraza junto al mar" />
-          <figcaption>Mesas listas para reservar hoy</figcaption>
-        </figure>
-      </div>
-    </div>
+</div>
   </div>
 
   <!-- LISTA DE SITIOS -->
-  <section id="mesas" hidden>
+  <section id="mesas">
     <div class="wrap">
       <h2 class="sec-titulo">Elige el sitio</h2>
-      <p class="sec-ayuda">Toca un sitio para ver su ficha completa y reservar o pedir. Solo a las horas que acepta el negocio, con al menos 30 minutos de antelación, y queda pendiente hasta que te confirme por WhatsApp. Si dice «solo llamadas», llama directamente: no atiende por WhatsApp.</p>
+
 
       <div class="hoy-util" id="hoyUtil" aria-live="polite"></div>
 
@@ -463,6 +493,8 @@
 
       </div>
 
+      <p class="sec-ayuda">Toca un sitio para ver su ficha completa y reservar o pedir. Solo a las horas que acepta el negocio, con al menos 30 minutos de antelación, y queda pendiente hasta que te confirme por WhatsApp. Si dice «solo llamadas», llama directamente: no atiende por WhatsApp.</p>
+
       <div class="avisos">
         <h3>¿Quieres que te avisemos de mesas libres?</h3>
         <p>Solo si tú lo pides. Te avisaremos por WhatsApp cuando haya mesas libres y ofertas cerca de ti. Sin spam, y puedes darte de baja cuando quieras escribiendo «BAJA».</p>
@@ -501,6 +533,17 @@
   </section>
 
   <!-- FORMULARIO: solo aparece al elegir un sitio y un día -->
+  <div class="wrap pasos-wrap">
+      <p class="sin-registro">Sin registrarte. Guardarlo es opcional.</p>
+      <p class="confianza">Solo negocios inscritos y confirmados · No pagas nada por adelantado</p>
+
+      <ol class="pasos">
+        <li><span class="num" aria-hidden="true">1</span>Toca el botón</li>
+        <li><span class="num" aria-hidden="true">2</span>Toca un sitio y elige: «Reserva hoy», «Reserva mañana» o «Reserva para otro día»</li>
+        <li><span class="num" aria-hidden="true">3</span>Reserva a la hora que acepta el negocio y espera su confirmación por WhatsApp</li>
+      </ol>
+  </div>
+
   <section id="pedir" hidden>
     <div class="wrap">
       <h2 class="sec-titulo" id="pedirTitulo">Tu reserva</h2>
@@ -680,8 +723,8 @@
   document.getElementById("todayLabel").textContent =
     "Hoy, " + fecha.charAt(0).toUpperCase() + fecha.slice(1);
 
-  /* Primera pantalla sin negocios: la lista solo se despliega al tocar
-     el botón «Ver sitios libres y comidas para llevar». */
+  /* compacta-2026-12-17: la lista de negocios se ve desde el principio,
+     en la primera pantalla; el botón baja hasta ella. */
   var seccionMesas = document.getElementById("mesas");
   var botonSitios = document.getElementById("verSitios");
   botonSitios.addEventListener("click", function(){
