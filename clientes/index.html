@@ -228,8 +228,6 @@
 
 
   .confianza{text-align:center;font-weight:700;color:var(--teal-dark);margin:10px 0 0;font-size:1.1rem}
-  .hoy-util{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 24px;font-size:1.15rem;font-weight:700;line-height:1.5}
-  .hoy-util strong{color:var(--teal-dark)}
   .momentos-titulo{font-size:1.3rem;font-weight:800;margin:0 0 12px}
   .momentos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 30px}
   @media (min-width:560px){ .momentos{grid-template-columns:repeat(3,1fr)} }
@@ -324,8 +322,6 @@
   section{padding:14px 0 28px}
   .sec-titulo{font-size:clamp(1.45rem,6vw,1.9rem)}
   .sec-ayuda{font-size:.95rem;margin:10px 0 0}
-  .hoy-util{padding:8px 12px;margin:8px 0 10px;font-size:.95rem;border-radius:12px}
-  .hoy-util:empty{display:none}
   .momentos-titulo{font-size:1.05rem;margin:0 0 6px}
   .momentos{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 0 12px;padding-bottom:2px}
   .momento-btn{flex:none;min-height:42px;padding:7px 13px;border-radius:999px;border-width:2px;font-size:.95rem}
@@ -397,8 +393,8 @@
           <figcaption>Bares y restaurantes de Almería</figcaption>
         </figure>
         <figure>
-          <img src="assets/generica-mesas-mar.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mesas preparadas en una terraza junto al mar" />
-          <figcaption>Mesas listas para reservar hoy</figcaption>
+          <img src="assets/generica-comida-para-llevar.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Bolsa y envases de comida para llevar listos para recoger en la barra de un bar" />
+          <figcaption>Comida para llevar para recoger hoy</figcaption>
         </figure>
       </div>
 
@@ -428,11 +424,6 @@
   <!-- LISTA DE SITIOS -->
   <section id="mesas">
     <div class="wrap">
-      <h2 class="sec-titulo">Elige el sitio</h2>
-
-
-      <div class="hoy-util" id="hoyUtil" aria-live="polite"></div>
-
       <p class="momentos-titulo" id="momentosTitulo">¿Qué buscas?</p>
       <div class="momentos" role="group" aria-labelledby="momentosTitulo">
         <button class="momento-btn" type="button" data-momento="todo" aria-pressed="true">Todo</button>
@@ -1723,44 +1714,6 @@
     else card.appendChild(resumen);
     }
   });
-
-  /* ---------- Contenido diario útil ----------
-     Resumen del día calculado con los sitios reales de la página. */
-  (function(){
-    var caja = document.getElementById("hoyUtil");
-    if (!caja) return;
-    var tarjetas = Array.prototype.slice.call(
-      document.querySelectorAll('.card[data-real="1"]'));
-    var conMesaHoy = tarjetas.filter(function(c){
-      return c.getAttribute("data-solo-llevar") !== "1" &&
-        diasVisibles(c).some(function(b){
-          return b.getAttribute("data-fecha") === hoyIso;
-        });
-    });
-    var conSemana = tarjetas.filter(function(c){
-      return c.getAttribute("data-solo-llevar") !== "1" &&
-        diasVisibles(c).length;
-    });
-    var llevar = tarjetas.filter(function(c){
-      return c.getAttribute("data-para-llevar") === "1";
-    });
-    var ofertas = tarjetas.filter(function(c){
-      return (c.getAttribute("data-oferta") || "").trim();
-    }).map(function(c){
-      return c.getAttribute("data-oferta") + " en " + c.getAttribute("data-negocio");
-    });
-    var partes = [];
-    partes.push(conMesaHoy.length
-      ? conMesaHoy.length + (conMesaHoy.length === 1 ? " sitio" : " sitios") + " con mesa hoy"
-      : conSemana.length + (conSemana.length === 1 ? " sitio" : " sitios") + " con mesa esta semana");
-    if (llevar.length) partes.push(llevar.length + " con comida para llevar");
-    if (ofertas.length) partes.push("oferta: " + ofertas.join(", "));
-    caja.innerHTML = "";
-    var fuerte = document.createElement("strong");
-    fuerte.textContent = "Hoy en Mesas Libres: ";
-    caja.appendChild(fuerte);
-    caja.appendChild(document.createTextNode(partes.join(" · ") + "."));
-  })();
 
   /* ---------- Buscar por momento y necesidad ----------
      Botones grandes, sin filtros complicados. «Mañana» es para las
