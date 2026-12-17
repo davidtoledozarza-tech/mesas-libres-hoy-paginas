@@ -253,7 +253,8 @@
   .alta-field textarea{min-height:84px;resize:vertical}.alta-field input:focus,.alta-field select:focus,.alta-field textarea:focus{outline:3px solid var(--sun);border-color:var(--teal)}
   .alta-photo-note{background:var(--surface2);border-radius:16px;padding:16px;font-weight:600;margin:18px 0}.alta-error{display:none;background:#fde8e0;color:#8a2b12;border-radius:14px;padding:14px 16px;font-weight:700;margin:16px 0}
   @media (prefers-color-scheme:dark){.alta-error{background:#4a2115;color:#ffd9cc}}
-  .alta-error.show{display:block}.alta-submit{width:100%;min-height:60px;font-size:1.08rem;margin-top:6px}
+  .alta-error.show{display:block}.alta-code{background:var(--surface2);border:2px solid var(--sun);border-radius:18px;padding:16px}.alta-code label{font-size:1.15rem}.alta-code input{font-size:1.1rem;font-weight:700}
+  .alta-submit{width:100%;min-height:60px;font-size:1.08rem;margin-top:6px}
   @media (max-width:640px){.alta-grid{grid-template-columns:1fr}.alta-box{padding:22px 18px}}
 </style>
 </head>
@@ -502,6 +503,7 @@
       <p class="alta-intro">¿Ya has pagado tus <strong>19 €/mes IVA incluido</strong> y David te ha dado tu <strong>código de activación</strong>? Rellena esto y pulsa el botón verde: se abrirá WhatsApp con todos tus datos escritos para enviarlos a David. <strong>Sin pago previo y sin código no se publica ningún negocio.</strong></p>
       <form id="alta-form" novalidate>
         <div class="alta-grid">
+          <div class="alta-field full alta-code"><label for="alta-codigo">🔑 Tu código de activación *</label><input id="alta-codigo" name="codigo" required placeholder="Pega aquí el código que te ha dado David"><small>Es el código que David te envió tras comprobar tu pago. Sin código válido no se publica tu negocio.</small></div>
           <div class="alta-field"><label for="alta-nombre">Nombre del negocio *</label><input id="alta-nombre" name="nombre" required autocomplete="organization" placeholder="Ej.: Bar La Plaza"></div>
           <div class="alta-field"><label for="alta-pueblo">Pueblo o localidad *</label><input id="alta-pueblo" name="pueblo" required placeholder="Ej.: Vícar"></div>
           <div class="alta-field full"><label for="alta-direccion">Dirección completa *</label><input id="alta-direccion" name="direccion" required autocomplete="street-address" placeholder="Calle, número, código postal y localidad"></div>
@@ -511,7 +513,6 @@
           <div class="alta-field"><label for="alta-oferta">Oferta</label><input id="alta-oferta" name="oferta" placeholder="Ej.: Café gratis con el menú"></div>
           <div class="alta-field"><label for="alta-llevar">¿Comida para llevar?</label><select id="alta-llevar" name="paraLlevar"><option value="No">No</option><option value="Sí">Sí</option></select></div>
           <div class="alta-field full"><label for="alta-menu">Menú del día o carta</label><textarea id="alta-menu" name="menu" placeholder="Escribe el menú y su precio final, si lo tienes"></textarea></div>
-          <div class="alta-field"><label for="alta-codigo">Código de activación *</label><input id="alta-codigo" name="codigo" required placeholder="El que te dio David tras pagar"><small>Sin código válido no se publica.</small></div>
           <div class="alta-field"><label for="alta-foto">Foto de tu negocio o logo</label><input id="alta-foto" name="foto" type="file" accept="image/*"><small>Elige la foto aquí para tenerla localizada.</small></div>
         </div>
         <p class="alta-photo-note">📷 Importante con la foto: el navegador no puede adjuntarla solo al WhatsApp. Al abrirse el chat con David, toca el clip 📎 (o el +) y adjunta esa misma foto antes de enviar. Si no tienes foto, no pasa nada: envía los datos y David te ayuda.</p>
@@ -975,6 +976,7 @@
     err.classList.remove("show");
     var lineas = [
       "Hola David, quiero publicar mi negocio en Mesas Libres Hoy.",
+      "Código de activación: " + datos.codigo,
       "", "Nombre: " + datos.nombre, "Pueblo: " + datos.pueblo,
       "Dirección: " + datos.direccion, "WhatsApp del negocio: " + datos.whatsapp,
       "Solo llamadas (sin WhatsApp): " + datos.soloLlamadas,
@@ -982,7 +984,6 @@
       "Oferta: " + (datos.oferta || "—"),
       "Comida para llevar: " + datos.paraLlevar,
       "Menú del día o carta: " + (datos.menu || "—"),
-      "Código de activación: " + datos.codigo,
       foto ? "Foto: te la adjunto ahora en este chat (" + foto + ")." : "Foto: no adjunto foto de momento."
     ];
     window.open("https://wa.me/34677415102?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
