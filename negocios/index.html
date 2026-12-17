@@ -508,7 +508,7 @@
           <div class="alta-field"><label for="alta-pueblo">Pueblo o localidad *</label><input id="alta-pueblo" name="pueblo" required placeholder="Ej.: Vícar"></div>
           <div class="alta-field full"><label for="alta-direccion">Dirección completa *</label><input id="alta-direccion" name="direccion" required autocomplete="street-address" placeholder="Calle, número, código postal y localidad"></div>
           <div class="alta-field"><label for="alta-whatsapp">WhatsApp del negocio *</label><input id="alta-whatsapp" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="Ej.: 612 345 678"><small>El número donde recibirás las reservas y pedidos.</small></div>
-          <div class="alta-field"><label for="alta-llamadas">¿Solo recibes llamadas, sin WhatsApp?</label><select id="alta-llamadas" name="soloLlamadas"><option value="No">No, atiendo por WhatsApp</option><option value="Sí">Sí, solo llamadas</option></select></div>
+          <div class="alta-field"><label for="alta-contacto">¿Cómo te contactan los clientes? *</label><select id="alta-contacto" name="contacto" required><option value="Solo WhatsApp">Solo WhatsApp</option><option value="Solo llamadas">Solo llamadas</option><option value="Llamadas y WhatsApp">Llamadas y WhatsApp</option></select><small>Elige cómo quieres recibir las reservas y pedidos.</small></div>
           <div class="alta-field full"><label for="alta-mesas">Mesas libres y horarios *</label><textarea id="alta-mesas" name="mesas" required placeholder="Ej.: 3 mesas hoy mediodía 13:00–15:00 y 2 mesas hoy noche 20:30–22:00"></textarea></div>
           <div class="alta-field"><label for="alta-oferta">Oferta</label><input id="alta-oferta" name="oferta" placeholder="Ej.: Café gratis con el menú"></div>
           <div class="alta-field"><label for="alta-llevar">¿Comida para llevar?</label><select id="alta-llevar" name="paraLlevar"><option value="No">No</option><option value="Sí">Sí</option></select></div>
@@ -958,7 +958,7 @@
     var foto = fotoEl && fotoEl.files && fotoEl.files[0] ? fotoEl.files[0].name : "";
     var datos = {
       nombre:v("alta-nombre"), pueblo:v("alta-pueblo"), direccion:v("alta-direccion"),
-      whatsapp:v("alta-whatsapp"), soloLlamadas:v("alta-llamadas"), mesas:v("alta-mesas"),
+      whatsapp:v("alta-whatsapp"), contacto:v("alta-contacto"), mesas:v("alta-mesas"),
       oferta:v("alta-oferta"), paraLlevar:v("alta-llevar"), menu:v("alta-menu"), codigo:v("alta-codigo")
     };
     var faltan = [];
@@ -979,7 +979,7 @@
       "Código de activación: " + datos.codigo,
       "", "Nombre: " + datos.nombre, "Pueblo: " + datos.pueblo,
       "Dirección: " + datos.direccion, "WhatsApp del negocio: " + datos.whatsapp,
-      "Solo llamadas (sin WhatsApp): " + datos.soloLlamadas,
+      "📞 Contacto con clientes: " + datos.contacto,
       "Mesas libres y horarios: " + datos.mesas,
       "Oferta: " + (datos.oferta || "—"),
       "Comida para llevar: " + datos.paraLlevar,
