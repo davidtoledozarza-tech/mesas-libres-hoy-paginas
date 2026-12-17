@@ -243,6 +243,18 @@
     html{scroll-behavior:auto}
     .toast{transition:none}
   }
+
+  /* ---------- Formulario de alta del negocio ---------- */
+  .alta-box{background:var(--surface);border:2px solid var(--teal);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+  .alta-box h2{margin-bottom:8px}.alta-intro{color:var(--muted);margin:0 0 20px;max-width:42em}.alta-intro strong{color:var(--ink)}
+  .alta-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.alta-field{display:flex;flex-direction:column;gap:6px}.alta-field.full{grid-column:1/-1}
+  .alta-field label{font-weight:800}.alta-field small{color:var(--muted);font-weight:600}
+  .alta-field input,.alta-field select,.alta-field textarea{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:inherit}
+  .alta-field textarea{min-height:84px;resize:vertical}.alta-field input:focus,.alta-field select:focus,.alta-field textarea:focus{outline:3px solid var(--sun);border-color:var(--teal)}
+  .alta-photo-note{background:var(--surface2);border-radius:16px;padding:16px;font-weight:600;margin:18px 0}.alta-error{display:none;background:#fde8e0;color:#8a2b12;border-radius:14px;padding:14px 16px;font-weight:700;margin:16px 0}
+  @media (prefers-color-scheme:dark){.alta-error{background:#4a2115;color:#ffd9cc}}
+  .alta-error.show{display:block}.alta-submit{width:100%;min-height:60px;font-size:1.08rem;margin-top:6px}
+  @media (max-width:640px){.alta-grid{grid-template-columns:1fr}.alta-box{padding:22px 18px}}
 </style>
 </head>
 <body>
@@ -479,7 +491,33 @@
           <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/QVAH927PA2NVE" target="_blank" rel="noopener">Pagar con PayPal</a>
         </div>
       </div>
-      <p class="pay-after">¿Ya has pagado? <a href="https://wa.me/34677415102?text=Hola%20David%2C%20acabo%20de%20pagar%20los%2019%20%E2%82%AC%20de%20Mesas%20Libres%20Hoy.%20Mi%20negocio%20se%20llama%3A%20" target="_blank" rel="noopener">Avísame por WhatsApp</a> con el nombre de tu negocio y te activo hoy mismo con tu código.</p>
+      <p class="pay-after">¿Ya has pagado y tienes tu código? <a href="#alta">Rellena los datos de tu negocio aquí</a> y se enviarán por WhatsApp a David.</p>
+    </div>
+  </section>
+
+
+  <section class="wrap" id="alta">
+    <div class="alta-box">
+      <h2>Rellena los datos de tu negocio</h2>
+      <p class="alta-intro">¿Ya has pagado tus <strong>19 €/mes IVA incluido</strong> y David te ha dado tu <strong>código de activación</strong>? Rellena esto y pulsa el botón verde: se abrirá WhatsApp con todos tus datos escritos para enviarlos a David. <strong>Sin pago previo y sin código no se publica ningún negocio.</strong></p>
+      <form id="alta-form" novalidate>
+        <div class="alta-grid">
+          <div class="alta-field"><label for="alta-nombre">Nombre del negocio *</label><input id="alta-nombre" name="nombre" required autocomplete="organization" placeholder="Ej.: Bar La Plaza"></div>
+          <div class="alta-field"><label for="alta-pueblo">Pueblo o localidad *</label><input id="alta-pueblo" name="pueblo" required placeholder="Ej.: Vícar"></div>
+          <div class="alta-field full"><label for="alta-direccion">Dirección completa *</label><input id="alta-direccion" name="direccion" required autocomplete="street-address" placeholder="Calle, número, código postal y localidad"></div>
+          <div class="alta-field"><label for="alta-whatsapp">WhatsApp del negocio *</label><input id="alta-whatsapp" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="Ej.: 612 345 678"><small>El número donde recibirás las reservas y pedidos.</small></div>
+          <div class="alta-field"><label for="alta-llamadas">¿Solo recibes llamadas, sin WhatsApp?</label><select id="alta-llamadas" name="soloLlamadas"><option value="No">No, atiendo por WhatsApp</option><option value="Sí">Sí, solo llamadas</option></select></div>
+          <div class="alta-field full"><label for="alta-mesas">Mesas libres y horarios *</label><textarea id="alta-mesas" name="mesas" required placeholder="Ej.: 3 mesas hoy mediodía 13:00–15:00 y 2 mesas hoy noche 20:30–22:00"></textarea></div>
+          <div class="alta-field"><label for="alta-oferta">Oferta</label><input id="alta-oferta" name="oferta" placeholder="Ej.: Café gratis con el menú"></div>
+          <div class="alta-field"><label for="alta-llevar">¿Comida para llevar?</label><select id="alta-llevar" name="paraLlevar"><option value="No">No</option><option value="Sí">Sí</option></select></div>
+          <div class="alta-field full"><label for="alta-menu">Menú del día o carta</label><textarea id="alta-menu" name="menu" placeholder="Escribe el menú y su precio final, si lo tienes"></textarea></div>
+          <div class="alta-field"><label for="alta-codigo">Código de activación *</label><input id="alta-codigo" name="codigo" required placeholder="El que te dio David tras pagar"><small>Sin código válido no se publica.</small></div>
+          <div class="alta-field"><label for="alta-foto">Foto de tu negocio o logo</label><input id="alta-foto" name="foto" type="file" accept="image/*"><small>Elige la foto aquí para tenerla localizada.</small></div>
+        </div>
+        <p class="alta-photo-note">📷 Importante con la foto: el navegador no puede adjuntarla solo al WhatsApp. Al abrirse el chat con David, toca el clip 📎 (o el +) y adjunta esa misma foto antes de enviar. Si no tienes foto, no pasa nada: envía los datos y David te ayuda.</p>
+        <p class="alta-error" id="alta-error" role="alert"></p>
+        <button class="btn btn-wa alta-submit" type="submit">Enviar mis datos por WhatsApp a David</button>
+      </form>
     </div>
   </section>
 
@@ -909,6 +947,46 @@
   route();
   renderPreview();
   render();
+
+  /* ----- formulario de alta: datos a WhatsApp de David ----- */
+  var altaForm = document.getElementById("alta-form");
+  if (altaForm) altaForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = function(id){ var el=document.getElementById(id); return el ? el.value.trim() : ""; };
+    var fotoEl = document.getElementById("alta-foto");
+    var foto = fotoEl && fotoEl.files && fotoEl.files[0] ? fotoEl.files[0].name : "";
+    var datos = {
+      nombre:v("alta-nombre"), pueblo:v("alta-pueblo"), direccion:v("alta-direccion"),
+      whatsapp:v("alta-whatsapp"), soloLlamadas:v("alta-llamadas"), mesas:v("alta-mesas"),
+      oferta:v("alta-oferta"), paraLlevar:v("alta-llevar"), menu:v("alta-menu"), codigo:v("alta-codigo")
+    };
+    var faltan = [];
+    if(!datos.nombre) faltan.push("nombre del negocio");
+    if(!datos.pueblo) faltan.push("pueblo");
+    if(!datos.direccion) faltan.push("dirección completa");
+    if(datos.whatsapp.replace(/\D/g,"").length < 9) faltan.push("WhatsApp válido (9 dígitos)");
+    if(!datos.mesas) faltan.push("mesas libres y horarios");
+    if(!datos.codigo) faltan.push("código de activación");
+    var err = document.getElementById("alta-error");
+    if (faltan.length){
+      err.textContent = "Te falta: " + faltan.join(", ") + ".";
+      err.classList.add("show"); err.scrollIntoView({behavior:"smooth",block:"center"}); return;
+    }
+    err.classList.remove("show");
+    var lineas = [
+      "Hola David, quiero publicar mi negocio en Mesas Libres Hoy.",
+      "", "Nombre: " + datos.nombre, "Pueblo: " + datos.pueblo,
+      "Dirección: " + datos.direccion, "WhatsApp del negocio: " + datos.whatsapp,
+      "Solo llamadas (sin WhatsApp): " + datos.soloLlamadas,
+      "Mesas libres y horarios: " + datos.mesas,
+      "Oferta: " + (datos.oferta || "—"),
+      "Comida para llevar: " + datos.paraLlevar,
+      "Menú del día o carta: " + (datos.menu || "—"),
+      "Código de activación: " + datos.codigo,
+      foto ? "Foto: te la adjunto ahora en este chat (" + foto + ")." : "Foto: no adjunto foto de momento."
+    ];
+    window.open("https://wa.me/34677415102?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
+  });
 })();
 </script>
 </body>
