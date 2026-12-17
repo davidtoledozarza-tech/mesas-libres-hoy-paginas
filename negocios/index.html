@@ -42,6 +42,7 @@
   .hero{padding-top:44px;padding-bottom:34px}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
   .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--teal-strong);margin-bottom:18px}
+  .brand-logo{display:block;width:min(260px,72vw);height:auto;background:#ffffff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 18px;margin-bottom:24px}
   .brand .dot{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff;flex:none}
   .brand .dot svg{width:20px;height:20px}
   h1{font-size:clamp(2.3rem,6vw,3.9rem);font-weight:800;letter-spacing:-.01em}
@@ -251,10 +252,7 @@
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <div class="brand">
-          <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h16M6 10v8M18 10v8M9 6.5h6M12 3v3.5"/></svg></span>
-          Mesas Libres Hoy · Almería
-        </div>
+        <img class="brand-logo" src="assets/logo-mesas-libres-hoy.webp" alt="Logo de Mesas Libres Hoy y comida para llevar" width="900" height="771" />
         <h1>Tu negocio en la lista de <span class="hl">hoy</span> de Almería.</h1>
         <p class="lede"><strong>No es solo reserva de mesas: es publicidad para tu negocio</strong> en la app de hostelería de la provincia, con una diferencia clara: lo que publicas es <strong>real y de hoy</strong>. Nada de «mesa libre todo el día» puesto por defecto y olvidado: publicas un <strong>estado que caduca</strong> —mesa ahora, hoy mediodía, hoy noche, para llevar ahora—, el cliente te encuentra buscando <strong>por momento y necesidad</strong>, y te reserva o te pide por <strong>WhatsApp ya pre-rellenado</strong>, solo con su nombre y su teléfono. Sin registro, sin instalar nada y sin comisiones.</p>
         <div class="who" aria-label="Para quién es">
