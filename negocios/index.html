@@ -431,6 +431,38 @@
     </div>
   </section>
 
+
+  <section class="wrap" id="kit-descargable">
+    <h2>Tu kit listo para descargar y enviar</h2>
+    <p class="sub">Aquí lo tienes todo, sin pedirlo a nadie: descarga, imprime o copia y pega. El QR lleva a la página de clientes para reservar y pedir.</p>
+    <div class="cta-row" style="flex-wrap:wrap;gap:12px">
+      <a class="btn" href="assets/cartel-qr-kit.pdf" download>⬇️ Cartel QR para imprimir (PDF)</a>
+      <a class="btn btn-ghost" href="assets/cartel-qr-kit.png" download>⬇️ Cartel QR (foto PNG)</a>
+      <a class="btn" href="assets/pegatina-estamos-en-mesas-libres-hoy.pdf" download>⬇️ Pegatina para el cristal (PDF)</a>
+      <a class="btn btn-ghost" href="assets/pegatina-estamos-en-mesas-libres-hoy.png" download>⬇️ Pegatina (foto PNG)</a>
+    </div>
+    <div style="display:grid;gap:16px;margin-top:22px">
+      <div><h3>Para tu bio de Instagram</h3>
+      <p id="kit-bio">🍽️ Reserva mesa o pide para llevar hoy 👇 https://davidtoledozarza-tech.github.io/mesas-libres-hoy-paginas/clientes/</p>
+      <button class="btn btn-ghost" type="button" data-copy="kit-bio">Copiar texto y enlace de Instagram</button></div>
+      <div><h3>Para tu ficha de Google</h3>
+      <p id="kit-google">Reserva tu mesa o pide comida para llevar hoy en Mesas Libres Hoy, con al menos 30 minutos de antelación. Te confirmamos por WhatsApp: https://davidtoledozarza-tech.github.io/mesas-libres-hoy-paginas/clientes/</p>
+      <button class="btn btn-ghost" type="button" data-copy="kit-google">Copiar texto para Google</button></div>
+      <div><h3>Para compartir por WhatsApp</h3>
+      <p id="kit-wa">Hola 👋 Ya estamos en Mesas Libres Hoy. Mira nuestras mesas libres y la comida para llevar de hoy y reserva o pide en dos toques: https://davidtoledozarza-tech.github.io/mesas-libres-hoy-paginas/clientes/ Solo te escribimos porque nos diste permiso; responde BAJA si no quieres más avisos.</p>
+      <button class="btn btn-ghost" type="button" data-copy="kit-wa">Copiar texto para WhatsApp</button></div>
+    </div>
+    <p class="sub" id="kit-copiado" role="status" aria-live="polite"></p>
+  </section>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+  var t=document.getElementById(b.getAttribute("data-copy")).innerText;
+  function ok(){document.getElementById("kit-copiado").textContent="✅ Copiado. Pégalo donde quieras.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){fallback();});}else{fallback();}
+  function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}ta.remove();}
+});});
+</script>
+
   <section class="wrap" id="zona">
     <h2>Así crecemos en tu zona, paso a paso</h2>
     <p class="sub">No lanzamos «toda la provincia» con dos fichas por pueblo. Entramos <strong>zona a zona</strong>, con densidad de locales vecinos, y no abrimos la siguiente hasta que la tuya funciona.</p>
