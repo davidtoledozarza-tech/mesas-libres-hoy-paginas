@@ -11,75 +11,89 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff7ed;color:#292524;line-height:1.5}
-.hero{position:relative;min-height:62svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.05) 100%)}
-.hero-txt{position:relative;z-index:1;padding:28px 20px 30px;max-width:760px;margin:0 auto;width:100%}
-.badge{display:inline-block;background:#ea580c;color:#fff;font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
-h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
-.hero p{font-size:clamp(1.05rem,4.5vw,1.35rem);margin-top:12px;max-width:34em}
-main{max-width:760px;margin:0 auto;padding:24px 20px 40px}
-.botones{display:grid;gap:16px;margin-top:-8px}
-.boton{display:flex;align-items:center;gap:16px;text-decoration:none;border-radius:20px;padding:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+/* Logo en su propia banda blanca: nunca encima de una foto */
+.logo-band{background:#fff;border-bottom:1px solid #fed7aa;padding:22px 20px 18px;text-align:center}
+.logo-card{display:inline-block;background:#fff;border:1px solid #ffedd5;border-radius:20px;padding:12px 20px;box-shadow:0 6px 18px rgba(124,45,18,.10)}
+.logo-card img{display:block;width:min(240px,70vw);height:auto}
+.badge{display:inline-block;margin-top:14px;background:#ea580c;color:#fff;font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px}
+/* Foto principal en bloque propio, debajo del logo */
+.hero-foto{margin:22px 0 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.hero-foto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-foto figcaption{padding:11px 16px;font-weight:600;font-size:.95rem;color:#57534e}
+.intro{padding:24px 0 4px}
+h1{font-size:clamp(2.1rem,8.5vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+.intro p{font-size:clamp(1.05rem,4.5vw,1.3rem);margin-top:12px;max-width:34em;color:#44403c}
+main{padding:22px 0 40px}
+.botones{display:grid;gap:14px}
+.boton{display:flex;align-items:center;gap:16px;text-decoration:none;border-radius:20px;padding:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.16)}
 .boton:active{transform:scale(.99)}
 .boton .icono{font-size:2rem;line-height:1}
 .boton strong{display:block;font-size:1.45rem;line-height:1.15}
-.boton span{opacity:.92;font-size:1rem}
+.boton .sub{opacity:.92;font-size:1rem}
 .clientes{background:linear-gradient(135deg,#ea580c,#c2410c)}
 .negocios{background:linear-gradient(135deg,#292524,#44403c)}
+/* Rejilla ordenada de fotos genéricas de hostelería */
 .fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
 .fotos figure{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.10)}
-.fotos img{width:100%;height:170px;object-fit:cover;display:block}
+.fotos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .fotos figcaption{padding:10px 12px;font-size:.92rem;font-weight:600}
-.pasos{margin-top:28px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.pasos{margin-top:26px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .pasos h2{font-size:1.3rem;margin-bottom:14px}
 .pasos ol{list-style:none;display:grid;gap:12px}
 .pasos li{display:flex;gap:12px;align-items:flex-start;font-size:1.05rem}
 .num{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#ffedd5;color:#c2410c;font-weight:800;display:flex;align-items:center;justify-content:center}
 footer{text-align:center;padding:0 20px 34px;color:#78716c;font-size:.95rem}
-@media(min-width:640px){.botones{grid-template-columns:1fr 1fr}.fotos img{height:210px}}
+@media(min-width:640px){.botones{grid-template-columns:1fr 1fr}.hero-foto img{aspect-ratio:16/8}}
 </style>
 </head>
 <body>
-<header class="hero">
-<img src="clientes/assets/cafeteria-tere.jpg" alt="Fachada de Cafetería Tere, en La Gangosa, Vícar">
-<div class="hero-txt">
-<span class="badge">🍽️ Hostelería de Almería</span>
-<img src="assets/logo-mesas-libres-hoy.webp" alt="Mesas Libres Hoy y comida para llevar" style="width:min(260px,80%);height:auto;background:#fff;border-radius:16px;padding:8px;display:block;margin:0 auto 12px">
-<h1>Mesas Libres Hoy</h1>
-<p>Qué hay libre hoy, cerca de ti, en bares y restaurantes de Almería. Reserva mesa o pide comida para llevar en un toque, sin registro.</p>
-</div>
+<header class="logo-band">
+  <div class="logo-card">
+    <img src="assets/logo-mesas-libres-hoy.webp" width="800" height="688" alt="Mesas Libres Hoy y comida para llevar">
+  </div>
+  <div><span class="badge">🍽️ Hostelería de Almería</span></div>
 </header>
-<main>
-<nav class="botones">
-<a class="boton clientes" href="clientes/">
-<span class="icono">🍽️</span>
-<span><strong>Para clientes</strong><span>Reserva mesa o pide para llevar</span></span>
-</a>
-<a class="boton negocios" href="negocios/">
-<span class="icono">🏪</span>
-<span><strong>Para negocios</strong><span>Publica tus mesas libres y tu comida para llevar</span></span>
-</a>
-</nav>
-<section class="fotos">
-<figure>
-<img src="clientes/assets/pollos-dlola.jpg" alt="Pollo asado de Pollos D'Lola, La Gangosa">
-<figcaption>Comida preparada para llevar</figcaption>
-</figure>
-<figure>
-<img src="clientes/assets/manolo-desayuno.jpg" alt="Desayuno de bar con tostada, café y zumo">
-<figcaption>Desayunos y mesas libres hoy</figcaption>
-</figure>
-</section>
-<section class="pasos">
-<h2>Así de fácil</h2>
-<ol>
-<li><span class="num">1</span> Mira qué sitios tienen mesa libre o comida para llevar hoy.</li>
-<li><span class="num">2</span> Toca el negocio que te guste y elige la hora.</li>
-<li><span class="num">3</span> Confirma por WhatsApp o llamada, sin registro ni comisiones.</li>
-</ol>
-</section>
-</main>
+<div class="wrap">
+  <figure class="hero-foto">
+    <img src="assets/generica-terraza.webp" width="1200" height="680" alt="Terraza de un bar con mesas y sombrillas en un día soleado">
+    <figcaption>Terrazas, bares y restaurantes cerca de ti</figcaption>
+  </figure>
+  <section class="intro">
+    <h1>Mesas Libres Hoy</h1>
+    <p>Qué hay libre hoy, cerca de ti, en bares y restaurantes de Almería. Reserva mesa o pide comida para llevar en un toque, sin registro.</p>
+  </section>
+  <main>
+    <nav class="botones">
+      <a class="boton clientes" href="clientes/">
+        <span class="icono" aria-hidden="true">🍽️</span>
+        <span><strong>Para clientes</strong><span class="sub">Reserva mesa o pide para llevar</span></span>
+      </a>
+      <a class="boton negocios" href="negocios/">
+        <span class="icono" aria-hidden="true">🏪</span>
+        <span><strong>Para negocios</strong><span class="sub">Publica tus mesas libres y tu comida para llevar</span></span>
+      </a>
+    </nav>
+    <section class="fotos" aria-label="Fotos de hostelería">
+      <figure>
+        <img src="assets/generica-interior-bar.webp" width="900" height="692" loading="lazy" decoding="async" alt="Interior luminoso de un bar con mesas y barra">
+        <figcaption>Bares y restaurantes de la provincia</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/generica-mesas-mar.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mesas preparadas en una terraza junto al mar">
+        <figcaption>Mesas listas para reservar hoy</figcaption>
+      </figure>
+    </section>
+    <section class="pasos">
+      <h2>Así de fácil</h2>
+      <ol>
+        <li><span class="num">1</span> Mira qué sitios tienen mesa libre o comida para llevar hoy.</li>
+        <li><span class="num">2</span> Toca el negocio que te guste y elige la hora.</li>
+        <li><span class="num">3</span> Confirma por WhatsApp o llamada, sin registro ni comisiones.</li>
+      </ol>
+    </section>
+  </main>
+</div>
 <footer>Mesas Libres Hoy · Negocios locales de Almería</footer>
 </body>
 </html>

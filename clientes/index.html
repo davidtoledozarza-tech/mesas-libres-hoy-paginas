@@ -49,8 +49,16 @@
   button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
 
   /* ---------- Primera pantalla ---------- */
-  .hero{min-height:100svh;display:flex;align-items:center;padding:36px 0 44px}
-  .logo{display:block;width:min(280px,74vw);height:auto;margin:0 0 24px;border-radius:18px;background:#fff}
+  .hero{padding:28px 0 44px}
+  .logo-wrap{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 20px;margin:0 0 22px;text-align:center;box-shadow:var(--shadow)}
+  .logo{display:block;width:min(230px,68vw);height:auto;margin:0 auto}
+  .hero-foto{margin:0 0 28px;border:2px solid var(--line);border-radius:22px;overflow:hidden;background:var(--soft);box-shadow:var(--shadow)}
+  .hero-foto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+  .hero-foto figcaption{padding:11px 16px;font-size:1rem;font-weight:700;color:var(--muted);background:var(--bg)}
+  .fotos-genericas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+  .fotos-genericas figure{margin:0;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+  .fotos-genericas img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .fotos-genericas figcaption{padding:9px 12px;font-size:.95rem;font-weight:700;color:var(--muted)}
   .today{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;font-size:1.05rem;color:var(--teal-dark)}
   h1{font-size:clamp(2.4rem,9vw,3.6rem);font-weight:800;letter-spacing:-.01em;margin-top:20px}
   h1 .hl{color:var(--coral)}
@@ -294,10 +302,14 @@
   <!-- PRIMERA PANTALLA -->
   <div class="wrap hero">
     <div>
-      <img class="logo" src="assets/logo-mesas-libres-hoy.webp" width="1188" height="1016" alt="Mesas Libres Hoy y comida para llevar" />
+      <div class="logo-wrap"><img class="logo" src="assets/logo-mesas-libres-hoy.webp" width="800" height="688" alt="Mesas Libres Hoy y comida para llevar" /></div>
       <span class="today" id="todayLabel">Hoy</span>
       <h1>Mesas libres <span class="hl">esta semana</span> cerca de ti</h1>
       <p class="lede">Reserva tu mesa para hoy o para cualquier día de la semana, o pide comida para llevar en bares y restaurantes de Almería.</p>
+      <figure class="hero-foto">
+        <img src="assets/generica-terraza.webp" width="1200" height="680" alt="Terraza de un bar con mesas y sombrillas en un día soleado" />
+        <figcaption>Terrazas, bares y restaurantes cerca de ti</figcaption>
+      </figure>
       <ol class="pasos">
         <li><span class="num" aria-hidden="true">1</span>Toca el botón</li>
         <li><span class="num" aria-hidden="true">2</span>Toca un sitio y elige: «Reserva hoy», «Reserva mañana» o «Reserva para otro día»</li>
@@ -325,6 +337,16 @@
 
       <p class="sin-registro">Sin registrarte. Guardarlo es opcional.</p>
       <p class="confianza">Solo negocios inscritos y confirmados · No pagas nada por adelantado</p>
+      <div class="fotos-genericas" aria-label="Fotos de hostelería">
+        <figure>
+          <img src="assets/generica-interior-bar.webp" width="900" height="692" loading="lazy" decoding="async" alt="Interior luminoso de un bar con mesas y barra" />
+          <figcaption>Bares y restaurantes de Almería</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/generica-mesas-mar.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mesas preparadas en una terraza junto al mar" />
+          <figcaption>Mesas listas para reservar hoy</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 
