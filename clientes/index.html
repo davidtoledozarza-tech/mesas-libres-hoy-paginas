@@ -427,12 +427,8 @@
       <p class="momentos-titulo" id="momentosTitulo">¿Qué buscas?</p>
       <div class="momentos" role="group" aria-labelledby="momentosTitulo">
         <button class="momento-btn" type="button" data-momento="todo" aria-pressed="true">Todo</button>
-        <button class="momento-btn" type="button" data-momento="ahora" aria-pressed="false">Ahora</button>
-        <button class="momento-btn" type="button" data-momento="manana" aria-pressed="false">Mañana</button>
-        <button class="momento-btn" type="button" data-momento="mediodia" aria-pressed="false">Mediodía</button>
-        <button class="momento-btn" type="button" data-momento="noche" aria-pressed="false">Noche</button>
         <button class="momento-btn" type="button" data-momento="llevar" aria-pressed="false">Para llevar</button>
-        <button class="momento-btn" type="button" data-momento="menu" aria-pressed="false">Menú hoy</button>
+        <button class="momento-btn" type="button" data-momento="mesas" aria-pressed="false">Mesas libres</button>
       </div>
       <p class="sin-resultados" id="sinResultados" hidden>Ahora mismo no hay sitios confirmados para eso. Toca «Todo» para ver todos los sitios de esta semana.</p>
 
@@ -1715,79 +1711,22 @@
     }
   });
 
-  /* ---------- Buscar por momento y necesidad ----------
-     Botones grandes, sin filtros complicados. «Mañana» es para las
-     mesas de mañana/desayunos (antes de las 12:00). */
+  /* ---------- ¿Qué buscas? ----------
+     Solo tres filtros: «Todo» (todos los negocios), «Para llevar»
+     (negocios con comida para llevar) y «Mesas libres» (negocios
+     con mesas libres publicadas; un negocio solo para llevar o
+     solo por llamadas, como Pollos D'Lola, no entra en mesas). */
   function cumpleMomento(card, momento){
-    /* Solo por llamada: no tiene días ni horas de WhatsApp, así que
-       entra por su horario de apertura (data-dias-abierto, con el
-       número de día de la semana, y data-abre / data-cierra). */
-    if (card.getAttribute("data-solo-llamar") === "1"){
-      if (momento === "llevar"){
-        return card.getAttribute("data-para-llevar") === "1";
-      }
-      if (momento === "menu"){
-        return !!(card.getAttribute("data-menu") || "").trim();
-      }
-      var abre = parseHoras(card.getAttribute("data-abre"))[0] || "";
-      var cierra = parseHoras(card.getAttribute("data-cierra"))[0] || "";
-      var abreMin = abre
-        ? parseInt(abre.split(":")[0], 10) * 60 +
-          parseInt(abre.split(":")[1], 10) : 0;
-      var cierraMin = cierra
-        ? parseInt(cierra.split(":")[0], 10) * 60 +
-          parseInt(cierra.split(":")[1], 10) : 24 * 60;
-      if (momento === "ahora"){
-        var diasAbierto = (card.getAttribute("data-dias-abierto") || "")
-          .split(",").map(function(d){ return parseInt(d, 10); });
-        var ahoraMin = ahora.getHours() * 60 + ahora.getMinutes();
-        return diasAbierto.indexOf(ahora.getDay()) !== -1 &&
-          ahoraMin >= abreMin && ahoraMin < cierraMin;
-      }
-      if (momento === "manana") return abreMin < 12 * 60;
-      if (momento === "mediodia") return abreMin < 17 * 60 && cierraMin > 12 * 60;
-      if (momento === "noche") return cierraMin > 19 * 60;
-      return true; /* «Todo» */
-    }
-    var horasNum = horasReservaCard(card).map(function(h){
-      return parseInt(h.split(":")[0], 10);
-    });
-    var dias = diasVisibles(card);
-    if (momento === "ahora"){
-      return dias.some(function(b){ return b.getAttribute("data-fecha") === hoyIso; });
-    }
-    if (momento === "manana"){
-      return dias.length > 0 && horasNum.some(function(n){ return n < 12; });
-    }
-    if (momento === "mediodia"){
-      return dias.length > 0 && horasNum.some(function(n){ return n >= 12 && n < 17; });
-    }
-    if (momento === "noche"){
-      return dias.length > 0 && horasNum.some(function(n){ return n >= 19; });
-    }
     if (momento === "llevar"){
       return card.getAttribute("data-para-llevar") === "1";
     }
-    if (momento === "menu"){
-      return !!(card.getAttribute("data-menu") || "").trim();
+    if (momento === "mesas"){
+      if (card.getAttribute("data-solo-llevar") === "1" ||
+          card.getAttribute("data-solo-llamar") === "1") return false;
+      return diasVisibles(card).length > 0;
     }
     return true; /* «Todo» */
   }
-
-  /* Mediodía, Noche y Menú hoy se ocultan solos cuando no hay ningún
-     negocio en ese momento, para no llevar al cliente a una lista
-     vacía. Se calcula con los negocios reales de la página en cada
-     carga: en cuanto uno publique en ese momento, su botón vuelve
-     solo. Todo, Ahora, Mañana y Para llevar no se ocultan. */
-  ["mediodia", "noche", "menu"].forEach(function(momento){
-    var boton = document.querySelector(
-      '.momento-btn[data-momento="' + momento + '"]');
-    if (!boton) return;
-    var hayAlguno = Array.prototype.slice
-      .call(document.querySelectorAll('.card[data-real="1"]'))
-      .some(function(card){ return cumpleMomento(card, momento); });
-    boton.hidden = !hayAlguno;
-  });
 
   document.querySelectorAll(".momento-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
